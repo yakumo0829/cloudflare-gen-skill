@@ -40,6 +40,23 @@ $env:CF_ACCOUNT_ID = "你的ACCOUNT_ID"
 if ($env:CF_API_TOKEN -and $env:CF_ACCOUNT_ID) { echo "OK" } else { echo "MISSING" }
 ```
 
+### 4. 多帳號自動切換（額度用盡時）
+依序嘗試的帳號組（環境變數，建議設在 User 作用域；值絕不印出）：
+- 第 1 組：`CF_API_TOKEN` / `CF_ACCOUNT_ID`（亦接受 `CF_API_TOKEN_1` / `CF_ACCOUNT_ID_1`）
+- 第 2..5 組：`CF_API_TOKEN_2` / `CF_ACCOUNT_ID_2` … `CF_API_TOKEN_5` / `CF_ACCOUNT_ID_5`
+
+執行生成時**優先用本目錄的 `cf-gen.ps1`**（不要自己單帳號 `curl`）：它會在
+某帳號回「daily free allocation 已用完 / neurons / code 4006」時，自動切到下一個帳號；
+全部失敗才非 0 結束。`-Prompt`、`-OutPath` 必填，`-Model` 預設 FLUX.1 Schnell。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "C:\Users\user\.config\opencode\skills\cloudflare-gen\cf-gen.ps1" -Prompt "a cute cat" -OutPath "C:\path\cat.jpg"
+```
+
+新增帳號只設 User 環境變數（例：`CF_API_TOKEN_2`），不印出、不寫進 repo。
+（公開 repo 不含 `.env`；`cf-gen.ps1` 會自動讀取技能目錄內的 `.env`（KEY=value）備援，範本見 `.env.example`，複製後填入自己的 key，`.env` 已被 `.gitignore` 忽略。）
+（`cf-gen.ps1` 已存 UTF-8 BOM，相容 Windows PowerShell 5.1 與 PowerShell 7；不要改回無 BOM UTF-8，5.1 會解析失敗。）
+
 ## API 端點
 
 ```

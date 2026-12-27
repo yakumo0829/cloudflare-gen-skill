@@ -1,0 +1,7 @@
+# 憑證與暫存（公開 repo 絕不含 API key）
+.env
+*.log
+cf-req*.json
+cf-resp*.json
+*.tmp
+.DS_Store
